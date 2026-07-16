@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vicky_codes | Official Developer Portfolio</title>
+    <style>
+        /* CSS STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: #1e293b;
+            border-bottom: 2px solid #334155;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #f8fafc;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            color: #94a3b8;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 12px 24px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        .btn:hover {
+            background-color: #0ea5e9;
+        }
+
+        .projects {
+            padding: 60px 5%;
+        }
+
+        .projects h2, .game-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: #38bdf8;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #f8fafc;
+        }
+
+        .card p {
+            color: #94a3b8;
+        }
+
+        .game-section {
+            padding: 60px 5%;
+            background-color: #1e293b;
+            text-align: center;
+        }
+
+        .game-container {
+            margin: 20px auto;
+            max-width: 400px;
+        }
+
+        canvas {
+            background-color: #0f172a;
+            border: 2px solid #38bdf8;
+            display: block;
+            border-radius: 4px;
+        }
+
+        #scoreBoard {
+            margin-top: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        #startBtn {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: #38bdf8;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #0f172a;
+            border-top: 1px solid #334155;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <!-- HTML STRUCTURE -->
+    <header>
+        <div class="logo">vicky_codes</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#portfolio">Projects</a>
+            <a href="#arcade">Arcade</a>
+        </nav>
+    </header>
+
+    <section id="about" class="hero">
+        <h1>Welcome to vicky_codes</h1>
+        <p>Hi, I'm Victor. I have been programming for 7 years, building interactive web experiences and games.</p>
+        <a href="#portfolio" class="btn">View My Work</a>
+    </section>
+
+    <section id="portfolio" class="projects">
+        <h2>My Projects</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Project One</h3>
+                <p>A beautiful web application built with HTML, CSS, and vanilla JavaScript.</p>
+            </div>
+            <div class="card">
+                <h3>Project Two</h3>
+                <p>An interactive utility tool designed to solve real-world problems.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="arcade" class="game-section">
+        <h2>vicky_codes Arcade</h2>
+        <p>Click inside the box and press <strong>Spacebar</strong> to make the block jump!</p>
+        <div class="game-container">
+            <canvas id="gameCanvas" width="400" height="200"></canvas>
+            <div id="scoreBoard">Score: 0</div>
+            <button id="startBtn">Start Game</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 vicky_codes. All rights reserved. Created by Victor.</p>
+    </footer>
+
+    <!-- JAVASCRIPT GAME CODE -->
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const startBtn = document.getElementById('startBtn');
+        const scoreBoard = document.getElementById('scoreBoard');
+
+        let score = 0;
+        let gameInterval;
+        let isPlaying = false;
+
+        const player = { x: 50, y: 160, width: 20, height: 20, jumping: false, yVelocity: 0 };
+        const obstacle = { x: 400, y: 160, width: 15, height: 20, speed: 4 };
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw Floor
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(0, 180, canvas.width, 20);
+
+            // Draw Player
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillRect(player.x, player.y, player.width, player.height);
+
+            // Draw Obstacle
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
+        }
+
+        function update() {
+            if (player.jumping) {
+                player.yVelocity += 0.6; // Gravity
+                player.y += player.yVelocity;
+                if (player.y >= 160) {
+                    player.y = 160;
+                    player.jumping = false;
+                }
+            }
+
+            obstacle.x -= obstacle.speed;
+            if (obstacle.x < -15) {
+                obstacle.x = 400;
+                score++;
+                scoreBoard.innerText = "Score: " + score;
+                obstacle.speed += 0.2; // Speed up game
+            }
+
+            // Collision Check
+            if (player.x < obstacle.x + obstacle.width &&
+                player.x + player.width > obstacle.x &&
+                player.y < obstacle.y + obstacle.height &&
+                player.y + player.height > obstacle.y) {
+                endGame();
+            }
+        }
+
+        function gameLoop() {
+            update();
+            draw();
+        }
+
+        function startGame() {
+            if (isPlaying) return;
+            isPlaying = true;
+            score = 0;
+            obstacle.x = 400;
+            obstacle.speed = 4;
+            scoreBoard.innerText = "Score: 0";
+            gameInterval = setInterval(gameLoop, 1000 / 60);
+        }
+
+        function endGame() {
+            clearInterval(gameInterval);
+            isPlaying = false;
+            ctx.fillStyle = 'white';
+            ctx.font = '20px Arial';
+            ctx.fillText('Game Over! Press Start', 100, 100);
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && !player.jumping && isPlaying) {
+                player.jumping = true;
+                player.yVelocity = -10; // Jump force
+            }
+        });
+
+        startBtn.addEventListener('click', startGame);
+        draw();
+    </script>
+</body>
+</html>
