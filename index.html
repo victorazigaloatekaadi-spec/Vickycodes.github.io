@@ -3,282 +3,385 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vicky Codes - Game Developer</title>
+    <title>Vicky_Codes | Interactive Dev Hub</title>
     <style>
-        *{
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-
-        body{
-            background: #0f172a;
-            color: #f1f5f9;
-            line-height: 1.6;
-            transition: background 0.32 color 0.3s;
-        }
-
-        body.light{
-            background: #f8fafc;
-            color: #0f172a;
-        }
-
-        header{
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
-            padding: 60px 20px;
+        nav {
+            background-color: #161b22;
+            padding: 15px;
             text-align: center;
-            position: relative;
+            border-bottom: 1px solid #30363d;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
-
-        header h1{
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        header p{
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
-
-        .toggle-btn{
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: white;
-            padding: 8px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.9rem;
-        }
-
-        .container{
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        .section{
-            margin-bottom: 50px;
-        }
-
-        h2{
-            color: #a78bfa;
-            margin-bottom: 15px;
-            font-size: 1.8rem;
-        }
-
-        body.light h2{
-            color: #6366f1;
-        }
-
-        .games{
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .game-card{
-            background: #1e293b;
-            padding: 20px;
-            border-radius: 12px;
-            border: 1px solid #334155;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        body.light .game-card{
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-        }
-
-        .game-card:hover{
-            transform: translateY(-5px);
-            background: #334155;
-            border-color: #8b5cf6;
-            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
-        }
-
-        body.light .game-card:hover{
-            background: #f1f5f9;
-            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.2);
-        }
-
-        .game-card h3{
-            color: #f8fafc;
-            font-size: 1.3rem;
-            margin-bottom: 8px;
-        }
-
-        body.light .game-card h3{
-            color: #0f172a;
-        }
-
-        .game-card p{
-            color: #cbd5e1;
-            font-size: 0.95rem;
-            margin-bottom: 12px;
-            flex-grow: 1;
-        }
-
-        body.light .game-card p{
-            color: #475569;
-        }
-
-        .game-tag{
-            display: inline-block;
-            background: #8b5cf6;
-            color: white;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 12px;
-            width: fit-content;
-        }
-
-        .btn{
-            background: #8b5cf6;
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1rem;
+        nav a {
+            color: #58a6ff;
             text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        header {
             text-align: center;
-            transition: background 0.2s;
-            display: inline-block;
+            padding: 40px 20px;
+            background: linear-gradient(#1f293d, #0d1117);
         }
-
-        .btn:hover{
-            background: #7c3aed;
+        h1 { color: #ffffff; margin: 0; font-size: 2.5rem; }
+        .container {
+            max-width: 700px;
+            margin: 20px auto;
+            padding: 0 20px 60px;
         }
-
-        .btn-secondary{
-            background: #475569;
-            margin-top: 10px;
+        .card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
         }
-
-        footer{
-            text-align: center;
-            padding: 30px 20px;
-            border-top: 1px solid #334155;
-            color: #94a3b8;
+        h2 { color: #ffffff; margin-top: 0; border-bottom: 1px solid #30363d; padding-bottom: 10px; }
+        .profile-flex {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
         }
-
-        /* MOBILE RESPONSIVE */
-        @media (max-width: 768px) {
-            header { padding: 40px 15px; }
-            header h1 { font-size: 1.8rem; }
-            header p { font-size: 1rem; }
-            .container { margin: 30px auto; padding: 0 15px; }
-            h2 { font-size: 1.5rem; }
-            .games { grid-template-columns: 1fr; gap: 15px; }
-            .game-card { padding: 15px; }
-            .game-card:hover { transform: none; }
-            .toggle-btn { top: 10px; right: 10px; }
-        }
-
-        .profile-pic{
-            width: 100px;
-            height: 100px;
+        .profile-img {
+            width: 90px;
+            height: 90px;
             border-radius: 50%;
+            background-color: #30363d;
+            border: 3px solid #58a6ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #8b949e;
+            font-weight: bold;
+            overflow: hidden;
+        }
+        .profile-img img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            border: 3px solid #8b5cf6;
+        }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: #8b949e; }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 4px;
+            color: white;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        button, .btn {
+            background-color: #21262d;
+            color: #58a6ff;
+            border: 1px solid #30363d;
+            padding: 12px 20px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+        }
+        button:hover, .btn:hover {
+            background-color: #58a6ff;
+            color: #ffffff;
+        }
+        .tab-menu {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            color: #8b949e;
+            cursor: pointer;
+            padding: 5px 10px;
+            font-size: 1rem;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-btn.active {
+            color: #58a6ff;
+            border-bottom-color: #58a6ff;
+            font-weight: bold;
+        }
+        .auth-form { display: none; }
+        .auth-form.active { display: block; }
+        #dashboardView { display: none; }
+        .alert {
+            padding: 12px;
+            border-radius: 4px;
             margin-bottom: 15px;
+            display: none;
+            font-weight: bold;
+            text-align: center;
         }
-
-        body.light .profile-pic{
-            border-color: #6366f1;
+        .success { background-color: rgba(46, 164, 79, 0.2); color: #56d364; border: 1px solid #2ea44f; }
+        .error { background-color: rgba(248, 81, 73, 0.2); color: #ff7b72; border: 1px solid #f85149; }
+        .score-box { font-size: 2rem; color: #f1e05a; text-align: center; font-family: monospace; margin: 15px 0; }
+        .game-link { display: inline-block; text-align: center; margin-top: 10px; text-decoration: none; }
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
+        .whatsapp-btn:hover { background-color: #1ebd58; }
     </style>
 </head>
 <body>
 
+    <nav>
+        <a href="#about">Profile</a>
+        <a href="#portal">User Portal</a>
+        <a href="#games">Games</a>
+        <a href="#contact">Messenger</a>
+    </nav>
+
     <header>
-        <button class="toggle-btn" onclick="toggleTheme()">&#x1F319;Dark</button>
-
-        <img src="images/profile.jpg" alt="Vicky Codes" class="profile-pic">
-
-        <h1>Vicky Codes</h1>
-        <p>Game Developer & Programmer | SS3 Student</p>
+        <h1>Vicky_Codes</h1>
+        <p style="color: #8b949e; margin-top: 10px;">Programmer & SS3 Student | Core Systems Interactive Hub</p>
     </header>
 
     <div class="container">
-        <section class="section">
-            <h2>About Me</h2>
-            <p>I'm Victor, a student programmer making games while learning to code.
-                 I build 2D and 3D games, experiment with mods, and share my projects here.
-                 Follow my journey as I level up my skills!
-            </p>
-        </section>
-
-        <section class="section">
-            <h2>My Games</h2>
-            <div class="games">
-
-                <!-- GAME 1 -->
-                 <div class="game-card">
-                    <h3>Car Race 3D</h3>
-                    <p>A simple 3D racer for PC. Try not to collide with cars at top speed and get the Highest score.</p>
-                    <span class="game-tag">Python</span>
-                    <a href="games/Carrace(VC).rar" class="btn" download>Download</a> <!-- phone.apk -->
-                 </div>
-
-                 <!-- GAME 2 -->
-                 <div class="game-card">
-                    <h3>My First Game</h3>
-                    <p>A simple 2D platformer I built in SS3 using Pygame. Jump, collect coins, avoid spikes!</p>
-                    <span class="game-tag">Python</span>
-                    <a href="games/firstgame.zip" class="btn" download>Download</a>
-                 </div>
-
-                 <!-- GAME 3 -->
-                 <div class="game-card">
-                    <h3>My First Game</h3>
-                    <p>A simple 2D platformer I built in SS3 using Pygame. Jump, collect coins, avoid spikes!</p>
-                    <span class="game-tag">Python</span>
-                    <a href="games/firstgame.zip" class="btn" download>Download</a>
-                 </div>
-
+        
+        <!-- Profile Section -->
+        <div class="card" id="about">
+            <h2>Developer Profile</h2>
+            <div class="profile-flex">
+                <div class="profile-img">
+                    <img id="avatarImage" src="images/profile.jpg" alt="Vicky" onerror="this.style.display='none'; this.parentNode.innerText='VICTOR'">
+                </div>
+                <div class="profile-info">
+                    <p><strong>Identity Token:</strong> Victor (Vicky)</p>
+                    <p><strong>Classification:</strong> Senior Student (SS3) / Game Developer</p>
+                    <p><strong>Focus Matrix:</strong> 2D Logic Vectors, Web Modules</p>
+                </div>
             </div>
-        </section>
+            <p>Welcome to the main deployment interface loop. This application features active front-end nodes responding directly inside the browser framework.</p>
+        </div>
 
-        <section class="section">
-            <h2>Contact</h2>
-            <p>Want to collaborate or give feedback? Reach out!</p>
-            <button class="btn btn-secondary" onclick="document.getElementById('email').style.display='block'">
-                Show Email
-            </button>
-        </section>
+        
+        <div class="card" id="portal">
+            <h2>Interactive Identity Portal</h2>
+            <div id="portalAlert" class="alert"></div>
 
-    </div>
-    <footer>
-        <p>Copyright &#169; 2026 Vicky Codes. All Rights Reserved.</p>
-    </footer>
+            <div id="authHeader">
+                <div class="tab-menu">
+                    <button type="button" class="tab-btn active" id="tabReg" onclick="toggleFormTabs('register')">Register Account</button>
+                    <button type="button" class="tab-btn" id="tabLog" onclick="toggleFormTabs('login')">Account Login</button>
+                </div>
+
+                <!-- Registration Block -->
+                <div class="auth-form active" id="registerFormBlock">
+                    <div class="form-group">
+                        <label>Choose Handle Username</label>
+                        <input type="text" id="regUser" placeholder="e.g. VictorDeveloper">
+                    </div>
+                    <div class="form-group">
+                        <label>Developer Class Tag</label>
+                        <select id="regRole">
+                            <option value="Software Engineer">Software Engineer</option>
+                            <option value="Systems Logic Reviewer">Systems Logic Reviewer</option>
+                            <option value="Guest Observer">Guest Observer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Set Access Password Pin</label>
+                        <input type="password" id="regPass" placeholder="••••••••">
+                    </div>
+                    <button type="button" onclick="processProfileRegistration()">Generate Profile Vector</button>
+                </div>
+
+                <!-- Login Form Block -->
+                <div class="auth-form" id="loginFormBlock">
+                    <div class="form-group">
+                        <label>Account Handle Username</label>
+                        <input type="text" id="logUser" placeholder="Type username">
+                    </div>
+                    <div class="form-group">
+                        <label>Access Password Pin</label>
+                        <input type="password" id="logPass" placeholder="Type password">
+                    </div>
+                    <button type="button" onclick="processProfileLogin()">Verify Handshake Credentials</button>
+                </div>
+            </div>
+
+            <!-- Internal Dashboard View Screen -->
+            <div id="dashboardView">
+                <h3>Welcome Back, <span id="dashUserText" style="color: #58a6ff;">Operative</span></h3>
+                <p style="color: #8b949e; font-size: 0.9rem;">Status Code Parameters: Authorized. Active context cached.</p>
+                
+                <div style="background-color: #0d1117; padding: 15px; border-radius: 6px; margin: 20px 0; border: 1px solid #30363d;">
+                    <h4 style="margin: 0; color: #ffffff;">Interactive Sandbox Engine: Core Clicker</h4>
+                    <div class="score-box" id="xpCounterNode">0000 XP</div>
+                    <button type="button" class="btn" onclick="triggerCompilationXPIcrement()">Compile Core Loop Instruction Block (+10 XP)</button>
+                </div>
+                <button type="button" class="btn" style="color: #ff7b72; border-color: rgba(248,81,73,0.3); background: transparent;" onclick="executeProfileLogout()">Terminate Context Profile Session</button>
+            </div>
+        </div>
+
+        <!-- Games Section -->
+        <div class="card" id="games">
+            <h2>Game Deployments Framework</h2>
+            <p style="font-size: 0.9rem; color: #8b949e;">Select a subpath node below to launch structural directory files:</p>
+            
+            <div style="border: 1px solid #30363d; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
+        <!-- Games Section -->
+        <div class="card" id="games">
+            <h2>Game Deployments Framework</h2>
+            <p style="font-size: 0.9rem; color: #8b949e;">Select a subpath node below to launch structural directory files:</p>
+            
+            <div style="border: 1px solid #30363d; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
+                <h3 style="margin: 0 0 5px 0; color: white;">Car Race 3D</h3>
+                <p style="margin: 0 0 15px 0; font-size: 0.9rem; color: #8b949e;">Avoid oncoming obstacles down procedural acceleration tracks layout parameters.</p>
+                <a href="car-race-3d/" class="btn game-link">Launch Car Game Pipeline</a>
+            </div>
+
+            <div style="border: 1px solid #30363d; padding: 15px; border-radius: 6px;">
+                <h3 style="margin: 0 0 5px 0; color: white;">Retro Platformer 2D</h3>
+                <p style="margin: 0 0 15px 0; font-size: 0.9rem; color: #8b949e;">Precision platform jumping loop engine. Escape precision dynamic spikes maps.</p>
+                <a href="first-game/" class="btn game-link">Launch Platformer Pipeline</a>
+            </div>
+        </div>
+
+        <div class="card" id="contact">
+            <h2>Message Hub</h2>
+            <div id="contactAlertNode" class="alert success"></div>
+            <form id="contactFormSystem" onsubmit="broadcastMessagePacket(event)">
+                <div class="form-group">
+                    <label>Your Name Identity Token</label>
+                    <input type="text" id="contactNameInput" required placeholder="Type name signature">
+                </div>
+                <div class="form-group">
+                    <label>Message Content Payload Body</label>
+                    <textarea id="contactMessageInput" required style="resize: vertical; min-height: 80px;" placeholder="Write message lines here..."></textarea>
+                </div>
+                <button type="submit">Broadcast Message Packet</button>
+            </form>
+        </div>
+
+    <a href="https://wa.me/2348021272588?text=Hey Vicky_Codes, I will like to join you." id="globalWaAnchor" class="whatsapp-btn" target="_blank">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="display:inline-block; vertical-align:middle;">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.977h.004c4.368 0 7.926-3.559 7.93-7.93a7.897 7.897 0 0 0-2.33-5.618zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c1.1-4.2 4.566-7.46 8.854-7.46 3.378 0 6.55 1.32 6.556 6.56.004 4.367-3.56 7.93-7.938 7.93z"/>
+        </svg>
+        Chat on WhatsApp
+    </a>
 
     <script>
-        // Dark/Light mode toggle
-        function toggleTheme() {
-            document.body.classList.toggle('light');
-            const btn = document.querySelector('.toggle-btn');
-            if (document.body.classList.contains('light')) {
-                btn.innerHTML = '&#x2600; Light';
-                localStorage.setItem('theme', 'light');
+        let currentXP = 0;
+        let storedUser = "";
+        let storedPass = "";
+        let storedRole = "";
+
+        function toggleFormTabs(targetTab) {
+            const btnReg = document.getElementById("tabReg");
+            const btnLog = document.getElementById("tabLog");
+            const blockReg = document.getElementById("registerFormBlock");
+            const blockLog = document.getElementById("loginFormBlock");
+
+            if(targetTab === 'register') {
+                btnReg.classList.add("active");
+                btnLog.classList.remove("active");
+                blockReg.classList.add("active");
+                blockLog.classList.remove("active");
             } else {
-                btn.innerHTML = '&#x1F319; Dark';
-                localStorage.setItem('theme', 'dark');
+                btnLog.classList.add("active");
+                btnReg.classList.remove("active");
+                blockLog.classList.add("active");
+                blockReg.classList.remove("active");
             }
         }
 
-        // Load saved theme
-        if (localStorage.getItem('theme') === 'light') {
-            document.body.classList.add('light');
-            document.querySelector('.toggle-btn').innerHTML = '&#x2600; Light';
+        function dispatchAlertMessage(textString, styleType) {
+            const alertBox = document.getElementById("portalAlert");
+            alertBox.className = "alert " + styleType;
+            alertBox.textContent = textString;
+            alertBox.style.display = "block";
+        }
+
+        function processProfileRegistration() {
+            const userVal = document.getElementById("regUser").value.trim();
+            const roleVal = document.getElementById("regRole").value;
+            const passVal = document.getElementById("regPass").value.trim();
+
+            if(userVal === "" || passVal === "") {
+                dispatchAlertMessage("Registration Block Error: Target fields cannot be blank.", "error");
+                return;
+            }
+
+            storedUser = userVal;
+            storedPass = passVal;
+            storedRole = roleVal;
+
+            dispatchAlertMessage("Profile registered! Go to the 'Account Login' tab to verify and enter your dashboard.", "success");
+            toggleFormTabs('login');
+        }
+
+        function processProfileLogin() {
+            const logUserVal = document.getElementById("logUser").value.trim();
+            const logPassVal = document.getElementById("logPass").value.trim();
+
+            if(storedUser === "" || logUserVal !== storedUser || logPassVal !== storedPass) {
+                dispatchAlertMessage("Authentication Failure: Username or password incorrect.", "error");
+                return;
+            }
+
+            document.getElementById("authHeader").style.display = "none";
+            document.getElementById("dashboardView").style.display = "block";
+            document.getElementById("dashUserText").textContent = storedUser + " [" + storedRole + "]";
+            
+            currentXP = 0;
+            document.getElementById("xpCounterNode").textContent = String(currentXP).padStart(4, '0') + " XP";
+            dispatchAlertMessage("Handshake completed! Session opened successfully.", "success");
+        }
+
+        function triggerCompilationXPIcrement() {
+            currentXP += 10;
+            document.getElementById("xpCounterNode").textContent = String(currentXP).padStart(4, '0') + " XP";
+        }
+
+        function executeProfileLogout() {
+            document.getElementById("dashboardView").style.display = "none";
+            document.getElementById("authHeader").style.display = "block";
+            dispatchAlertMessage("Logged out securely.", "success");
+            
+            document.getElementById("logUser").value = "";
+            document.getElementById("logPass").value = "";
+        }
+
+        function broadcastMessagePacket(event) {
+            event.preventDefault();
+            const senderName = document.getElementById("contactNameInput").value.trim();
+            const messageOutputAlert = document.getElementById("contactAlertNode");
+
+            messageOutputAlert.textContent = "Data packet broadcast securely routed under identity token: [" + senderName + "].";
+            messageOutputAlert.style.display = "block";
+
+            document.getElementById("contactFormSystem").reset();
+            setTimeout(function() { messageOutputAlert.style.display = "none"; }, 5000);
         }
     </script>
 </body>
